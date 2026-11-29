@@ -127,6 +127,25 @@
         "url": "https://codefloe.com/Alfert/hyggr.git"
       }
     },
+    "hyggr-next": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1795969386,
+        "narHash": "sha256-mIVHC1mYWGLrHiSf7SRlioKoEWy8g6mctwol3zH0GXs=",
+        "owner": "Hyggr",
+        "repo": "Hyggr",
+        "rev": "7d5fe99c879539dc77d960714c855a1b8ad713ab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Hyggr",
+        "ref": "nix-module",
+        "repo": "Hyggr",
+        "type": "github"
+      }
+    },
     "mnw": {
       "locked": {
         "lastModified": 1758834834,
@@ -144,7 +163,7 @@
     },
     "ndg": {
       "inputs": {
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_5"
       },
       "locked": {
         "lastModified": 1765435293,
@@ -163,7 +182,7 @@
     "nix-minecraft": {
       "inputs": {
         "flake-compat": "flake-compat",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs_3",
         "systems": "systems"
       },
       "locked": {
@@ -237,6 +256,22 @@
     },
     "nixpkgs_2": {
       "locked": {
+        "lastModified": 1795761588,
+        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1769461804,
         "narHash": "sha256-msG8SU5WsBUfVVa/9RPLaymvi5bI8edTavbIq3vRlhI=",
         "owner": "nixos",
@@ -251,7 +286,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_3": {
+    "nixpkgs_4": {
       "locked": {
         "lastModified": 1795234589,
         "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
@@ -267,7 +302,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_5": {
       "locked": {
         "lastModified": 1764242076,
         "narHash": "sha256-sKoIWfnijJ0+9e4wRvIgm/HgE27bzwQxcEmo2J/gNpI=",
@@ -336,8 +371,9 @@
         "agenix": "agenix",
         "compose2nix": "compose2nix",
         "hyggr": "hyggr",
+        "hyggr-next": "hyggr-next",
         "nix-minecraft": "nix-minecraft",
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_4",
         "nixpkgs-legacy1": "nixpkgs-legacy1",
         "nvf": "nvf"
       }

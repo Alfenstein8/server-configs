@@ -50,6 +50,20 @@ jobs:
             fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
 
+      # Hyggr/Hyggr (services/hyggr-next.nix) is private, and the system only
+      # evaluates once Nix can fetch it. NIX_GITHUB_TOKEN is a repository
+      # secret with a read-only token for it. Only added when set: Nix sends
+      # the token for every GitHub input, nixpkgs included, and GitHub refuses
+      # an empty one.
+      - name: Let Nix fetch private GitHub inputs
+        env:
+          TOKEN: ${{ secrets.NIX_GITHUB_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            mkdir -p ~/.config/nix
+            echo "access-tokens = github.com=$TOKEN" >> ~/.config/nix/nix.conf
+          fi
+
       # Each flake.lock update leaves the old inputs behind. Past 10 GB, start
       # over: the collection keeps Nix itself (the profile is a GC root) and
       # this run downloads the rest once more.

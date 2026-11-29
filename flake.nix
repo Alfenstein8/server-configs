@@ -26,6 +26,10 @@
     #   nix flake update hyggr
     # Its own nixpkgs, not ours: the package needs a newer pnpm than this lock has.
     hyggr.url = "git+https://codefloe.com/Alfert/hyggr.git";
+    # Hyggr, the real project: its NixOS module (services/hyggr-next.nix). Private,
+    # so updating it needs a GitHub token (see there). On the nix-module branch
+    # until Hyggr/Hyggr#166 is merged; then drop the branch from the URL.
+    hyggr-next.url = "github:Hyggr/Hyggr/nix-module";
   };
 
   outputs =
