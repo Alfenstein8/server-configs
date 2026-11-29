@@ -132,11 +132,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1795973699,
-        "narHash": "sha256-4olRQgD2MMEEWZM73jijCaqacoSY8F4CzED3+gAC4ug=",
+        "lastModified": 1795974516,
+        "narHash": "sha256-fhMvt6uQNRcIydDfJwusKBGXw1Ny9dARfyWXpzpzU9Y=",
         "owner": "Hyggr",
         "repo": "Hyggr",
-        "rev": "4532edf68b3e4b700602b6dcc19860cee75172dd",
+        "rev": "6b8bedbff883edffbbff1643c2cfacd1ec325ca6",
         "type": "github"
       },
       "original": {
