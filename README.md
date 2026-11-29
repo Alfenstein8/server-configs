@@ -173,7 +173,7 @@ them locally.
 | `arr/` | Podman stack, one file per container; `default.nix` holds the shared runtime, network and target |
 | `tubearchivist/` | Podman stack; `docker-compose.nix` is hand-edited |
 | `home-assistant/` | Home Assistant, and the Energi Fyn component it pins; setup lives in its own README |
-| `services/` | systemd units for apps run out of `/home/alfred/manual`, and `hyggr.nix`: Hyggr (formerly P7 Events) from its own flake (input `hyggr`), which deploys each new release itself |
+| `services/` | systemd units for apps run out of `/home/alfred/manual`, `hyggr.nix`: Hyggr (formerly P7 Events) from its own flake (input `hyggr`), which deploys each new release itself, and `hyggr-next.nix`: the group's real Hyggr (input `hyggr-next`, private) |
 
 Whether a module is enabled is recorded in exactly one place: the `imports` list
 in `configuration.nix` (or `services/default.nix`). Modules commented out there
