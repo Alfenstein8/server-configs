@@ -17,7 +17,11 @@
 # The Matrix server name is the host below. It can never change once accounts
 # exist, so settle the name before step 2.
 #
-# Updating: nix flake update hyggr-next (no automatic deploys yet).
+# Deploys: every commit on Hyggr/Hyggr's main whose CI passed goes live within
+# minutes (autoDeploy below, no rebuild here). `journalctl -u hyggr-next-deploy`
+# shows them; `nix-env --rollback --profile /nix/var/nix/profiles/hyggr-next`
+# undoes one. Changes to the module itself still need
+# `nix flake update hyggr-next` and a rebuild.
 {
   config,
   lib,
@@ -77,6 +81,11 @@ in
         sharedSecretFile = config.age.secrets.hyggr-next.path;
         # The registry serves the site (above), with the wildcard certificate.
         configureCaddy = false;
+        autoDeploy = {
+          enable = true;
+          # The same token Nix fetches the repository with (see the top).
+          tokenFile = config.age.secrets.github-token.path;
+        };
       };
 
       # Synapse's signing key and uploaded media. Its database and the Go
