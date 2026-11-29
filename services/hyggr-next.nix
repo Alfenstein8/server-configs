@@ -34,9 +34,9 @@ in
 
   config = lib.mkMerge [
     {
-      warnings = lib.optional (
-        !ready
-      ) "Hyggr (hyggr-next) is off until secrets/github-token.age and secrets/hyggr-next.age exist (see services/hyggr-next.nix)";
+      warnings =
+        lib.optional (!ready)
+          "Hyggr (hyggr-next) is off until secrets/github-token.age and secrets/hyggr-next.age exist (see services/hyggr-next.nix)";
 
       shlam.services.${name} = {
         subdomain = "hyggr";
