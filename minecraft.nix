@@ -27,7 +27,7 @@
         online-mode = true;
         white-list = true;
         enforce-whitelist = true; # kicks online players removed from the list
-        max-players = 5;
+        max-players = 10;
         spawn-protection = 0;
         motd = "Shlambert Minecraft!";
         allow-cheats = true;
