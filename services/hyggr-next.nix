@@ -51,9 +51,9 @@ in
       warnings =
         lib.optional (!ready)
           "Hyggr (hyggr-next) is off until secrets/github-token.age and secrets/hyggr-next.age exist (see services/hyggr-next.nix)"
-        ++ lib.optional (
-          ready && !smtpReady
-        ) "Hyggr (hyggr-next) sends no email until secrets/hyggr-next-smtp-password.age exists (see services/hyggr-next.nix)";
+        ++
+          lib.optional (ready && !smtpReady)
+            "Hyggr (hyggr-next) sends no email until secrets/hyggr-next-smtp-password.age exists (see services/hyggr-next.nix)";
 
       shlam.services.${name} = {
         subdomain = "hyggr";
