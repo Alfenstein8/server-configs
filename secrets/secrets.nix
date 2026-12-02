@@ -52,6 +52,7 @@ in
   "hyggr-smtp-user.age".publicKeys = [ homeserver ];
   # Hyggr, the real project (services/hyggr-next.nix)
   "hyggr-next.age".publicKeys = [ homeserver ];
+  "hyggr-next-smtp-password.age".publicKeys = [ homeserver ];
   # Nix's GitHub token, for the private Hyggr/Hyggr input (services/hyggr-next.nix)
   "github-token.age".publicKeys = [ homeserver ];
   # TubeArchivist (tubearchivist/docker-compose.nix)
