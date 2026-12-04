@@ -29,6 +29,15 @@ here=$(dirname "$(readlink -f "$0")")
 
 nix() { command nix --extra-experimental-features 'nix-command flakes' "$@"; }
 
+# Hyggr/Hyggr is private (services/hyggr-next.nix), so Nix needs a GitHub token
+# to fetch it. With none configured, lend it the gh login, for this run only.
+if ! nix config show access-tokens 2>/dev/null | grep -q 'github\.com=' &&
+  command -v gh >/dev/null && gh_token=$(gh auth token 2>/dev/null); then
+  export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG
+}access-tokens = github.com=$gh_token"
+  unset gh_token
+fi
+
 [ -f flake.lock ] || { echo "run from the repo root" >&2; exit 2; }
 # Clean, so what this run changed is exactly `git diff` afterwards.
 if ! git diff --quiet HEAD; then
@@ -54,7 +63,14 @@ build_system() { # build_system <old|new>
   return 1
 }
 
-old_release=$(nix eval --raw "$cfg.system.nixos.release" 2>>"$out/eval.log")
+release() { # the system's NixOS release; on failure, say why
+  nix eval --raw "$cfg.system.nixos.release" 2>>"$out/eval.log" && return 0
+  echo "evaluating the system failed; tail of $out/eval.log:" >&2
+  tail -n 30 "$out/eval.log" >&2
+  return 1
+}
+
+old_release=$(release) || { echo "fix the current system first; flake.lock untouched" >&2; exit 1; }
 if [ $build = 1 ]; then
   build_system old || { echo "fix the current system first; flake.lock untouched" >&2; exit 1; }
 fi
@@ -91,7 +107,8 @@ jq -rn --slurpfile o "$out/old.lock" --slurpfile n "$out/new.lock" '
 nixpkgs_rev() { jq -r '.nodes[.nodes[.root].inputs.nixpkgs].locked.rev' "$1"; }
 old_rev=$(nixpkgs_rev "$out/old.lock")
 new_rev=$(nixpkgs_rev "$out/new.lock")
-new_release=$(nix eval --raw "$cfg.system.nixos.release" 2>>"$out/eval.log")
+# If the new system doesn't evaluate, carry on: the build below fails and says so.
+new_release=$(release) || new_release=$old_release
 : >"$out/release-notes.diff"
 if [ "$old_rev" != "$new_rev" ]; then
   for rel in $(printf '%s\n' "$old_release" "$new_release" | sort -u); do
