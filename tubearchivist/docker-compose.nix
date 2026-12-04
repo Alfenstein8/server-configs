@@ -103,7 +103,7 @@
     ];
   };
   virtualisation.oci-containers.containers."tubearchivist" = {
-    image = "docker.io/bbilly1/tubearchivist:v0.6.0";
+    image = "docker.io/bbilly1/tubearchivist:v0.6.1";
     environment = {
       "ES_URL" = "http://archivist-es:9200";
       "REDIS_CON" = "redis://archivist-redis:6379";
