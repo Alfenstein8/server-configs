@@ -6,7 +6,7 @@ let
 in
 {
   virtualisation.oci-containers.containers."prowlarr" = {
-    image = "lscr.io/linuxserver/prowlarr:3.1.0.5799-ls170";
+    image = "lscr.io/linuxserver/prowlarr:3.1.0.5799-ls171";
     environment = {
       "PGID" = "100";
       "PUID" = "1000";
