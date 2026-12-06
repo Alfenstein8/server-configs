@@ -2,14 +2,15 @@
 # playlists live in Invidious's own accounts (in the local Postgres, so
 # backup.nix's pg_dumpall covers them), not in a Google account.
 #
-# Invidious has no OIDC, so Authelia stands in front of it as a gate
-# (sso.forward) and the Invidious account is a second, local login behind it.
-# Registration is left open on purpose: only Authelia's admins reach the page.
-# Make your account at yt.<domain>/login, then import subscriptions from
-# Settings > Import/export (Google Takeout CSV, NewPipe, FreeTube).
+# No Authelia in front: phone apps that use an instance's API (Clipious,
+# FreeTube) can't get past forward_auth, and Invidious has no OIDC. Its own
+# accounts are the login. Like every vhost without publicPort, yt.<domain> is
+# only reachable on the LAN and the tailnet, not from the internet.
 #
-# The gate also means apps that use an instance's API (FreeTube, Clipious) can't
-# point at this one -- they don't carry the Authelia cookie.
+# Make your account at yt.<domain>/login, then import subscriptions from
+# Settings > Import/export (Google Takeout CSV, NewPipe, FreeTube). Then set
+# registration_enabled = false below, so nobody else on the LAN or tailnet can
+# sign up.
 #
 # Playback needs invidious-companion, which does the YouTube-facing work that
 # breaks whenever YouTube changes something (it replaced inv-sig-helper). It is
@@ -51,10 +52,9 @@ in
 
       invidious_companion = [ { private_url = "http://127.0.0.1:${toString companionPort}/companion"; } ];
 
+      # Open only until your account exists; see the top of this file.
       registration_enabled = true;
       login_enabled = true;
-      # Only Authelia-authenticated admins reach the form; a captcha adds nothing.
-      captcha_enabled = false;
       statistics_enabled = false;
 
       default_user_preferences = {
@@ -101,7 +101,6 @@ in
   shlam.services.invidious = {
     subdomain = "yt";
     inherit port;
-    sso.forward = true;
     dashboard = {
       title = "Invidious";
       group = "Media";
