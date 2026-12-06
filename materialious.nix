@@ -5,10 +5,10 @@
 #
 # Like invidious.nix, LAN and tailnet only (no publicPort).
 #
-# First run: in each app, set Materialious Instance to
-# https://materialious.<domain> and sign up on one device, log in on the other.
-# Then set PUBLIC_REGISTRATION_ALLOWED = "false" below so nobody else on the
-# LAN or tailnet can sign up.
+# In each app, set Materialious Instance to https://materialious.<domain> and
+# log in, or use Quick Connect from a device that already is. Registration is
+# closed; to add an account, set PUBLIC_REGISTRATION_ALLOWED = "true", deploy,
+# sign up, and close it again.
 #
 # State is one SQLite file under /mnt/storage/data/materialious, so the nightly
 # restic snapshot carries it; backup.nix also takes a consistent copy with
@@ -33,8 +33,8 @@ in
       DATABASE_CONNECTION_URI = "sqlite:///materialious-data/materialious.db";
       PUBLIC_INTERNAL_AUTH = "true";
       PUBLIC_REQUIRE_AUTH = "true";
-      # Open only until your account exists; see the top of this file.
-      PUBLIC_REGISTRATION_ALLOWED = "true";
+      # Closed; see the top of this file for adding an account.
+      PUBLIC_REGISTRATION_ALLOWED = "false";
       # Sign in on another device with a short code from a signed-in one.
       PUBLIC_QUICK_CONNECT = "true";
       PUBLIC_DEFAULT_INVIDIOUS_INSTANCE = config.shlam.services.invidious.url;
