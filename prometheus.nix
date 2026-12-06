@@ -16,6 +16,7 @@ let
     "flaresolverr"
     "gamevault"
     "gluetun"
+    "invidious-companion"
     "prowlarr"
     "qbittorrent"
     "radarr"
