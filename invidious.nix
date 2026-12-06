@@ -7,10 +7,10 @@
 # accounts are the login. Like every vhost without publicPort, yt.<domain> is
 # only reachable on the LAN and the tailnet, not from the internet.
 #
-# Make your account at yt.<domain>/login, then import subscriptions from
-# Settings > Import/export (Google Takeout CSV, NewPipe, FreeTube). Then set
-# registration_enabled = false below, so nobody else on the LAN or tailnet can
-# sign up.
+# Registration is closed, so nobody else on the LAN or tailnet can sign up.
+# To add an account, set registration_enabled = true, deploy, sign up at
+# yt.<domain>/login, and close it again. Subscriptions import under
+# Settings > Import/export (Google Takeout CSV, NewPipe, FreeTube).
 #
 # Playback needs invidious-companion, which does the YouTube-facing work that
 # breaks whenever YouTube changes something (it replaced inv-sig-helper). It is
@@ -52,8 +52,8 @@ in
 
       invidious_companion = [ { private_url = "http://127.0.0.1:${toString companionPort}/companion"; } ];
 
-      # Open only until your account exists; see the top of this file.
-      registration_enabled = true;
+      # Closed; see the top of this file for adding an account.
+      registration_enabled = false;
       login_enabled = true;
       statistics_enabled = false;
 
