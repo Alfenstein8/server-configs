@@ -52,6 +52,9 @@ let
   # module out does not break evaluation here.
   autheliaDb = "/var/lib/authelia-main/db.sqlite3";
 
+  # Likewise for materialious.nix: the accounts and synced history.
+  materialiousDb = "/mnt/storage/data/materialious/materialious.db";
+
   # Each job's last success, for the "Backup overdue" alert in grafana.nix.
   # The failed-unit alert misses a job that never runs: a stopped timer, a
   # run that hangs, the mirror skipped because its key is gone. ExecStartPost
@@ -139,6 +142,14 @@ in
         if [ -e ${autheliaDb} ]; then
           install -d -m 0700 ${dbDumpDir}/authelia
           ${pkgs.sqlite}/bin/sqlite3 ${autheliaDb} ".backup '${dbDumpDir}/authelia/db.sqlite3'"
+        fi
+
+        # Materialious's accounts and synced watch history, see
+        # ../materialious.nix. The live file is in the snapshot too, being under
+        # /mnt/storage/data; this is the copy that is sure to restore.
+        if [ -e ${materialiousDb} ]; then
+          install -d -m 0700 ${dbDumpDir}/materialious
+          ${pkgs.sqlite}/bin/sqlite3 ${materialiousDb} ".backup '${dbDumpDir}/materialious/materialious.db'"
         fi
       '';
 

@@ -17,6 +17,7 @@ let
     "gamevault"
     "gluetun"
     "invidious-companion"
+    "materialious"
     "prowlarr"
     "qbittorrent"
     "radarr"

@@ -60,6 +60,8 @@ in
   # Invidious (invidious.nix)
   "invidious-companion.age".publicKeys = [ homeserver ];
   "invidious-companion-key.age".publicKeys = [ homeserver ];
+  # Materialious (materialious.nix)
+  "materialious.age".publicKeys = [ homeserver ];
   # RomM (romm.nix)
   "romm.age".publicKeys = [ homeserver ];
   "romm-db.age".publicKeys = [ homeserver ];

@@ -49,7 +49,8 @@
     ./bash.nix
     ./acme.nix # dns-01 challenge to get ssl certificate for caddy
     ./tubearchivist # Youtube
-    ./invidious.nix # Private YouTube frontend, behind Authelia
+    ./invidious.nix # Private YouTube frontend
+    ./materialious.nix # Account sync for the Materialious apps
     # ./rustdesk.nix
     ./minecraft.nix
     ./luanti.nix # Luanti (Minetest) server running Mineclonia
