@@ -1,4 +1,5 @@
-# Hyggr, formerly P7 Events: the module from Hyggr's own
+# The Hyggr prototype, formerly P7 Events (still services.hyggr, with hyggr-named
+# units, databases and secrets: only this file was renamed): the module from Hyggr's own
 # repository (flake input `hyggr`) runs the API server, Synapse on PostgreSQL and the
 # site, and deploys each new release of Hyggr (once its Android APK is attached, so the
 # app and the server update together) into /nix/var/nix/profiles/hyggr (no rebuild
@@ -45,7 +46,7 @@ in
 
   warnings = lib.optional (
     !ready
-  ) "Hyggr is off until secrets/hyggr.age exists (see services/hyggr.nix)";
+  ) "Hyggr is off until secrets/hyggr.age exists (see services/hyggr-proto.nix)";
 
   age.secrets.hyggr = lib.mkIf ready { file = ../secrets/hyggr.age; };
   age.secrets.hyggr-firebase = lib.mkIf ready { file = ../secrets/hyggr-firebase.age; };

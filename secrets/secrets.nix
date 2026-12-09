@@ -45,7 +45,7 @@ in
   "immich-oidc.age".publicKeys = [ homeserver ];
   "authelia-forgejo-digest.age".publicKeys = [ homeserver ];
   "forgejo-oidc.age".publicKeys = [ homeserver ];
-  # Hyggr (services/hyggr.nix)
+  # The Hyggr prototype (services/hyggr-proto.nix)
   "hyggr.age".publicKeys = [ homeserver ];
   "hyggr-firebase.age".publicKeys = [ homeserver ];
   "hyggr-google-services.age".publicKeys = [ homeserver ];
