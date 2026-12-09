@@ -53,6 +53,8 @@ in
   # Hyggr, the real project (services/hyggr-next.nix)
   "hyggr-next.age".publicKeys = [ homeserver ];
   "hyggr-next-smtp-password.age".publicKeys = [ homeserver ];
+  # Hyggr's second instance, for testing federation (services/hyggr2.nix)
+  "hyggr2.age".publicKeys = [ homeserver ];
   # Nix's GitHub token, for the private Hyggr/Hyggr input (services/hyggr-next.nix)
   "github-token.age".publicKeys = [ homeserver ];
   # TubeArchivist (tubearchivist/docker-compose.nix)
