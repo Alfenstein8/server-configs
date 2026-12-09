@@ -21,7 +21,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
-    # Hyggr: its NixOS module (services/hyggr.nix). The app itself deploys on its own
+    # The Hyggr prototype: its NixOS module (services/hyggr-proto.nix). The app itself deploys on its own
     # (services.hyggr.autoDeploy), so this only needs updating when the module changes:
     #   nix flake update hyggr
     # Its own nixpkgs, not ours: the package needs a newer pnpm than this lock has.

@@ -1,5 +1,5 @@
 # Hyggr, the group's real project (github.com/Hyggr/Hyggr), next to the prototype
-# in ./hyggr.nix. Its NixOS module comes from the flake input `hyggr-next`, named
+# in ./hyggr-proto.nix. Its NixOS module comes from the flake input `hyggr-next`, named
 # services.hyggr-next so it doesn't clash with the prototype's services.hyggr. It
 # runs the Go server and its own Synapse on this host's PostgreSQL, which
 # ../backup.nix already dumps.

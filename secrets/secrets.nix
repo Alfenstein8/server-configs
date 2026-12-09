@@ -45,7 +45,7 @@ in
   "immich-oidc.age".publicKeys = [ homeserver ];
   "authelia-forgejo-digest.age".publicKeys = [ homeserver ];
   "forgejo-oidc.age".publicKeys = [ homeserver ];
-  # Hyggr (services/hyggr.nix)
+  # The Hyggr prototype (services/hyggr-proto.nix)
   "hyggr.age".publicKeys = [ homeserver ];
   "hyggr-firebase.age".publicKeys = [ homeserver ];
   "hyggr-google-services.age".publicKeys = [ homeserver ];
@@ -53,6 +53,8 @@ in
   # Hyggr, the real project (services/hyggr-next.nix)
   "hyggr-next.age".publicKeys = [ homeserver ];
   "hyggr-next-smtp-password.age".publicKeys = [ homeserver ];
+  # Hyggr's second instance, for testing federation (services/hyggr2.nix)
+  "hyggr2.age".publicKeys = [ homeserver ];
   # Nix's GitHub token, for the private Hyggr/Hyggr input (services/hyggr-next.nix)
   "github-token.age".publicKeys = [ homeserver ];
   # TubeArchivist (tubearchivist/docker-compose.nix)

@@ -50,7 +50,7 @@ let
   # service on the base domain still answers at <subdomain>.<oldDomain> too
   # (see oldHost below), so bookmarks, invite links and apps set up with the
   # old address keep working. Headscale and Hyggr still live here outright (see
-  # ./headscale.nix and ./services/hyggr.nix): devices and Brevo are tied to the
+  # ./headscale.nix and ./services/hyggr-proto.nix): devices and Brevo are tied to the
   # old names. Dropping the old domain means moving those two, then deleting
   # this, oldHost and the old cert in ./acme.nix.
   oldDomain = "shlambert.top";
