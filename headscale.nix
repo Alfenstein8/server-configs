@@ -24,7 +24,7 @@ let
   # hand, and was for exactly that reason the only service that worked over the
   # tailnet.
   #
-  # Two kinds of host stay out of it:
+  # Three kinds of host stay out of it:
   #   - headscale itself. A node has to reach the control server *before* it has
   #     a tailnet, so that name must resolve to something reachable without one.
   #     The wildcard above is NOT that: it hands out the LAN address, which is
@@ -36,13 +36,25 @@ let
   #   - hosts on another domain (zehra.click). Those are public and resolve on
   #     their own, and a tailnet-only answer would go stale the day one moves
   #     off this box.
+  #   - Hyggr instances that federate (services/hyggr-next.nix, hyggr2.nix).
+  #     Matrix servers reach each other at their public addresses, and Synapse
+  #     and Hyggr refuse private ones, the tailnet's 100.64.0.0/10 included.
+  #     This box resolves through MagicDNS too, so with a record here the two
+  #     instances can't federate with each other. They have public A records.
   #
   # Both base domains count while the move lasts, old names included: the old
   # domain has the same LAN-address wildcard, and an old bookmark would
   # hang off the LAN just the same.
   ownDomain =
     h: lib.hasSuffix ".${config.shlam.domain}" h || lib.hasSuffix ".${config.shlam.oldDomain}" h;
-  tailnetSvcs = lib.filterAttrs (name: s: name != "headscale" && s.vhost) config.shlam.services;
+  publicOnly = [
+    "headscale"
+    "hyggr-next"
+    "hyggr2"
+  ];
+  tailnetSvcs = lib.filterAttrs (
+    name: s: !(builtins.elem name publicOnly) && s.vhost
+  ) config.shlam.services;
   tailnetHosts = builtins.filter ownDomain (
     lib.concatLists (
       lib.mapAttrsToList (_: s: [ s.host ] ++ lib.optional (s.oldHost != null) s.oldHost) tailnetSvcs
