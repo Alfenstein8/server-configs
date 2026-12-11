@@ -107,7 +107,7 @@ in
 
   virtualisation.oci-containers.containers.romm = {
     # Pinned: bump by hand after reading the release notes.
-    image = "docker.io/rommapp/romm:5.4.1";
+    image = "docker.io/rommapp/romm:5.5.2";
     dependsOn = [ "romm-db" ];
     environment = {
       ROMM_BASE_URL = config.shlam.services.romm.url;

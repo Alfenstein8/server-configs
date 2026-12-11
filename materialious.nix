@@ -27,7 +27,7 @@ in
   virtualisation.oci-containers.containers.materialious = {
     # The "full" image, with the account backend; plain materialious is the
     # frontend alone. Pinned: bump-images.sh moves it along with the rest.
-    image = "docker.io/wardpearce/materialious-full:1.19.8";
+    image = "docker.io/wardpearce/materialious-full:1.19.12";
     environment = {
       ORIGIN = config.shlam.services.materialious.url;
       DATABASE_CONNECTION_URI = "sqlite:///materialious-data/materialious.db";
