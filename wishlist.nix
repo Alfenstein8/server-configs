@@ -16,7 +16,7 @@ in
 
   virtualisation.oci-containers.containers.wishlist = {
     # Pinned: bump by hand after reading the release notes.
-    image = "ghcr.io/cmintey/wishlist:v0.69.0";
+    image = "ghcr.io/cmintey/wishlist:v0.70.0";
     environment = {
       # The app breaks without it; must be the URL people actually open.
       ORIGIN = config.shlam.services.wishlist.url;

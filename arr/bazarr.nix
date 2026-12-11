@@ -4,7 +4,7 @@ let
 in
 {
   virtualisation.oci-containers.containers."bazarr" = {
-    image = "lscr.io/linuxserver/bazarr:v1.6.2-ls375";
+    image = "lscr.io/linuxserver/bazarr:v1.6.2-ls376";
     environment = {
       "PGID" = "100";
       "PUID" = "1000";

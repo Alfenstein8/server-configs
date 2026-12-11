@@ -4,7 +4,7 @@ let
 in
 {
   virtualisation.oci-containers.containers."radarr" = {
-    image = "lscr.io/linuxserver/radarr:7.0.3.10918-ls329";
+    image = "lscr.io/linuxserver/radarr:7.0.3.10918-ls330";
     environment = {
       "PGID" = "100";
       "PUID" = "1000";

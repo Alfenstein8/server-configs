@@ -4,7 +4,7 @@ let
 in
 {
   virtualisation.oci-containers.containers."watcharr" = {
-    image = "ghcr.io/sbondco/watcharr:v4.4.0";
+    image = "ghcr.io/sbondco/watcharr:v4.5.1";
     volumes = [
       "/mnt/appdata/watcharr:/data:rw"
     ];
