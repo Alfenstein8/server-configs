@@ -46,6 +46,10 @@ in
     # than SSO: it takes a headscale API key, which only root on this box can
     # make.
     settings.oidc = {
+      # Off by default since nixpkgs 2026-12-11. Note the spelling: `enabled`,
+      # not the `enable` the module's warning suggests -- settings are freeform,
+      # so `enable` would be accepted silently and do nothing.
+      enabled = true;
       issuer = config.shlam.services.auth.url;
       client_id = "headplane";
       client_secret_path = config.age.secrets.headplane-oidc.path;
